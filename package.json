@@ -1,0 +1,61 @@
+{
+  "name": "directus-extension-proxmint",
+  "version": "0.1.0",
+  "description": "Fetch a web page in a Flow as a visitor from the country you name, through residential, mobile or datacenter IPs.",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "directus:extension": {
+    "type": "operation",
+    "path": {
+      "app": "dist/app.js",
+      "api": "dist/api.js"
+    },
+    "source": {
+      "app": "src/app.js",
+      "api": "src/api.js"
+    },
+    "host": "^12.0.0",
+    "sandbox": {
+      "enabled": true,
+      "requestedScopes": {
+        "request": {
+          "methods": [
+            "POST"
+          ],
+          "urls": [
+            "https://proxmint.com/*"
+          ]
+        }
+      }
+    }
+  },
+  "license": "MIT",
+  "homepage": "https://proxmint.com/docs/mcp",
+  "bugs": "https://github.com/proxmint/directus-extension-proxmint/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/proxmint/directus-extension-proxmint.git"
+  },
+  "keywords": [
+    "directus",
+    "directus-extension",
+    "directus-extension-operation",
+    "flows",
+    "proxy",
+    "residential-proxy",
+    "mobile-proxy",
+    "geo",
+    "fetch",
+    "proxmint"
+  ],
+  "scripts": {
+    "build": "directus-extension build",
+    "test": "node --test",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "devDependencies": {
+    "@directus/extensions-sdk": "^18.1.3"
+  }
+}
